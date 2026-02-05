@@ -140,7 +140,7 @@ interface Technology {
 
 ### 1. 网络通信协议魔力象限
 
-基于 2026 年技术背景，分析 Xray-core 协议生态：
+基于 2026 年技术背景，分析 网络通信协议生态：
 
 - **领导者**：VLESS + REALITY、VLESS + XTLS-Vision
 - **挑战者**：Trojan、Hysteria2

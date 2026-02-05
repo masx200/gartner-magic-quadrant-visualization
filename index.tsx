@@ -30,10 +30,10 @@ interface QuadrantData {
   };
 }
 
-// Xray-core 协议魔力象限数据
+// 网络通信协议魔力象限数据
 const xrayData: QuadrantData = {
   id: "xray",
-  title: "Xray-core 协议分析",
+  title: "网络通信协议分析",
   subtitle: "Gartner 魔力象限 (2026版)",
   badge: "协议生态魔力象限",
   technologies: [
