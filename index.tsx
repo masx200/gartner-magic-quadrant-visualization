@@ -316,7 +316,150 @@ const cloudData: QuadrantData = {
   }
 };
 
-const quadrants: QuadrantData[] = [xrayData, cloudData];
+// 网络安全技术板块魔力象限数据
+const securityData: QuadrantData = {
+  id: "security",
+  title: "网络安全技术板块分析",
+  subtitle: "Gartner 魔力象限 (2025版)",
+  badge: "安全技术能力域",
+  technologies: [
+    {
+      id: "iam",
+      name: "身份与访问管理 (IAM)",
+      shortName: "IAM",
+      x: 90,
+      y: 85,
+      quadrant: "Leaders",
+      summary: "从 IP 中心向身份中心的根本性转变。身份成为新的安全边界。",
+      details: [
+        "非常成熟的市场，微软、Okta 等连续多年被列为 Leader",
+        "覆盖 SSO、MFA、自适应认证、生命周期管理",
+        "身份被视为新边界，是零信任、SASE、云原生安全的核心支柱",
+        "对非人类身份（服务账号、AI 代理）的治理正在快速纳入主流"
+      ],
+      recommendation: "核心优先 - 最值得投入的 Leader"
+    },
+    {
+      id: "ztna",
+      name: "零信任网络访问 (ZTNA)",
+      shortName: "ZTNA",
+      x: 85,
+      y: 90,
+      quadrant: "Leaders",
+      summary: "'永不信任，始终验证'。从 IP 边界转为基于身份+上下文的动态访问控制。",
+      details: [
+        "Gartner 已为 ZTNA 出了市场指南，主流厂商有成熟产品线",
+        "基于身份与上下文（用户、设备、位置、行为）的动态访问",
+        "与 SASE / SSE 路线深度融合",
+        "对远程办公、混合云、多云场景的覆盖度高"
+      ],
+      recommendation: "顶层范式 - 现代安全模型"
+    },
+    {
+      id: "cnapp",
+      name: "云原生应用保护平台 (CNAPP)",
+      shortName: "CNAPP",
+      x: 80,
+      y: 80,
+      quadrant: "Leaders",
+      summary: "集成开发态与运行态的云原生安全与合规能力。从代码到运行时的全生命周期保护。",
+      details: [
+        "市场发展非常快，Gartner 连续发布相关研究报告",
+        "覆盖镜像扫描、配置合规检查（CSPM）、运行时行为分析",
+        "针对 K8s、Serverless 工作负载的监控与保护",
+        "与 CI/CD 流水线集成，支持'安全左移'"
+      ],
+      recommendation: "Serverless 主战场 - 事实上的 Leader"
+    },
+    {
+      id: "ndr-xdr",
+      name: "网络检测与响应 (NDR) + XDR",
+      shortName: "NDR/XDR",
+      x: 80,
+      y: 75,
+      quadrant: "Leaders",
+      summary: "通过 IP + 域名 + 用户行为构建图，利用图算法和机器学习发现隐藏关联关系。",
+      details: [
+        "Gartner 有专门的 Magic Quadrant for Network Detection and Response",
+        "支持流量/日志的持续采集与分析",
+        "正在向 XDR 演进：从单一网络/日志数据向端点、云、身份等多维扩展",
+        "非常契合'IP 作为线索 + 多维度上下文'的思路"
+      ],
+      recommendation: "智能风控 - 现代检测与响应"
+    },
+    {
+      id: "sse-network",
+      name: "云网络控制 (SSE/SASE)",
+      shortName: "SSE/网络控制",
+      x: 75,
+      y: 80,
+      quadrant: "Leaders",
+      summary: "使用安全组、NACL、VPC、云防火墙实现纵深防御。默认拒绝、精细化访问限制。",
+      details: [
+        "各大云厂商都提供了非常成熟的 VPC、安全组、NACL、云防火墙能力",
+        "SSE 市场成熟度高，融合 SWG、CASB、ZTNA 等能力",
+        "与 SASE/SSE 愿景高度一致：从边界盒 + IP 列表升级为身份 + 上下文",
+        "对于 Serverless+动态IP 的环境，提供了'不依赖固定 IP'的策略落地路径"
+      ],
+      recommendation: "新安全边界 - 零信任配合"
+    },
+    {
+      id: "threat-intel",
+      name: "IP 上下文与威胁情报 (TI)",
+      shortName: "威胁情报",
+      x: 70,
+      y: 70,
+      quadrant: "Visionaries",
+      summary: "IP 地址作为分析线索：流量溯源、威胁情报、异常检测、关联分析。",
+      details: [
+        "市场上已形成较成熟的生态：IP/域名/文件/Hash 的信誉库",
+        "Gartner 强调：使用不当会带来噪音和误报",
+        "在零信任体系里，IP 从'核心信任判据'退后成'多维上下文之一'",
+        "单独看偏 Visionaries，放在整体智能风控里向 Leaders 靠拢"
+      ],
+      recommendation: "增强维度 - 辅助线索而非判据"
+    },
+    {
+      id: "de-ip-identity",
+      name: "去 IP 化访问控制 (mTLS/SPIFFE)",
+      shortName: "去 IP 化身份",
+      x: 60,
+      y: 65,
+      quadrant: "Visionaries",
+      summary: "IP 只能说明'你从哪来'，不能说明'你是谁'。使用 mTLS/SPIFFE 实现服务间身份认证与授权。",
+      details: [
+        "mTLS 在 Service Mesh（Istio、Linkerd）中广泛使用",
+        "SPIFFE/SPIRE 是'去 IP 化身份'的标准实践之一",
+        "非常契合'身份是新边界''IP 价值退居线索'的理念",
+        "在企业中的整体落地尚处于爬坡期，需要改造现有服务，工程成本高"
+      ],
+      recommendation: "未来方向 - 关键技术载体"
+    },
+    {
+      id: "ip-based",
+      name: "传统 IP 基础访问控制",
+      shortName: "传统 IP 控制",
+      x: 30,
+      y: 80,
+      quadrant: "Niche Players",
+      summary: "以 IP 地址为核心的访问控制（白名单、边界防火墙以 IP 为主）。",
+      details: [
+        "执行能力高（传统网络设备都很成熟），但理念已过时",
+        "难以适配 Serverless、零信任、多云环境",
+        "与业务驱动、数据驱动、身份驱动的安全趋势背道而驰",
+        "只在非常有限的场景（如受限环境、纯传统数据中心）仍有价值"
+      ],
+      recommendation: "明确收缩 - 限定在少数必要场景"
+    }
+  ],
+  summary: {
+    core: "优先构建 <strong>Leaders 区</strong> 核心能力：零信任/ZTNA + 身份与访问管理（IAM/AM）+ CNAPP/CWPP + 云网络控制。这些是高执行 + 高愿景的领域，对应'从 IP 中心转向身份中心'的核心主张。",
+    future: "有选择地试点与深耕 <strong>Visionaries 区</strong> 能力：'去 IP 化'工作负载身份（mTLS / SPIFFE / 服务网格身份）。虽然整体成熟度不如 IAM/ZTNA，但非常符合未来趋势，建议在新系统 / 新业务线、Serverless/微服务架构中优先试点。",
+    niche: "强化与 Leader 级能力深度集成的<strong>检测与响应层</strong>：NDR + SIEM/XDR + 威胁情报（含 IP 上下文）。把 IP 当作'线索'而不是'判据'，纳入多维分析。明确收缩、重构'以 IP 为核心'的传统能力，限定在少数必要场景。"
+  }
+};
+
+const quadrants: QuadrantData[] = [xrayData, cloudData, securityData];
 
 // --- Components ---
 
@@ -336,13 +479,13 @@ const Header = ({ currentQuadrant, onSwitch }: { currentQuadrant: QuadrantData; 
             <button
               key={q.id}
               onClick={() => onSwitch(q.id)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                 currentQuadrant.id === q.id
                   ? 'bg-blue-600 text-white shadow-md'
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
               }`}
             >
-              {q.id === 'xray' ? 'Xray 协议' : '云服务'}
+              {q.id === 'xray' ? '网络通信协议' : q.id === 'cloud' ? '容器云服务' : '安全板块'}
             </button>
           ))}
         </div>
@@ -519,13 +662,14 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>("vless-reality");
 
   const activeQuadrant = quadrants.find(q => q.id === activeQuadrantId) || xrayData;
+  const initialSelection = { xray: "vless-reality", cloud: "aws", security: "iam" };
   const selectedTech = activeQuadrant.technologies.find(t => t.id === selectedId) || null;
 
   const handleSwitchQuadrant = (id: string) => {
     setActiveQuadrantId(id);
-    const firstTech = quadrants.find(q => q.id === id)?.technologies[0];
-    if (firstTech) {
-      setSelectedId(firstTech.id);
+    const initialId = initialSelection[id as keyof typeof initialSelection];
+    if (initialId) {
+      setSelectedId(initialId);
     }
   };
 
